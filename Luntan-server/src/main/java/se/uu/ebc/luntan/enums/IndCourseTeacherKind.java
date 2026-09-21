@@ -4,7 +4,9 @@ public enum IndCourseTeacherKind
 {
 	Coordinator("Koordinator"),
 	Supervisor("Handledare"),
+	FormalSupervisor("Formell handledare"),
 	Reader("Ämnesgranskare"),
+	SubjectManager("Ämnesansvarig"),
 	Examiner("Examinator");
 
 	private final String designation;
