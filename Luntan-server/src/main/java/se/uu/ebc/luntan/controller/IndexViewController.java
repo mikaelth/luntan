@@ -49,9 +49,9 @@ public class IndexViewController {
 			log.debug("Build time "+buildProperties.getTime());
 			log.debug("Build artifact "+buildProperties.getArtifact());
 
-			log.debug("indexPage, model "+ReflectionToStringBuilder.toString(model, ToStringStyle.MULTI_LINE_STYLE));
-//			log.debug("indexPage, principal "+ReflectionToStringBuilder.toString(principal, ToStringStyle.MULTI_LINE_STYLE));
-// 			log.debug("indexPage, user "+ReflectionToStringBuilder.toString(userRepo.findUserByUsername(principal.getName()), ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("indexPage, model "+String.valueOf(model));
+//			log.debug("indexPage, principal "+String.valueOf(principal));
+// 			log.debug("indexPage, user "+String.valueOf(userRepo.findUserByUsername(principal.getName())));
 
        try {
 //			model.addAttribute("user", userRepo.findUserByUsername(principal.getName()));

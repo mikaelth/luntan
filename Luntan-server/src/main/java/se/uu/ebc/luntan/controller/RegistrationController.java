@@ -161,13 +161,13 @@ public class RegistrationController {
         headers.add("Content-Type", "application/json");
         try {
 			IndRegVO ciVO = new JSONDeserializer<IndRegVO>().use(null, IndRegVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
-			log.debug("updateRegistration, ciVO "+ReflectionToStringBuilder.toString(ciVO, ToStringStyle.MULTI_LINE_STYLE));
-			log.debug("updateRegistration, principal "+ReflectionToStringBuilder.toString(request.getUserPrincipal(), ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("updateRegistration, ciVO "+String.valueOf(ciVO));
+			log.debug("updateRegistration, principal "+String.valueOf(request.getUserPrincipal()));
 			ciVO.setId(id);
 
 			ciVO = regService.saveRegistration(ciVO);
 
-			log.debug("updateRegistration, before serialize, ciVO "+ReflectionToStringBuilder.toString(ciVO, ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("updateRegistration, before serialize, ciVO "+String.valueOf(ciVO));
 
  			String restResponse = new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("icrs").transform(new LocalDateTimeTransformer("yyyy-MM-dd"), LocalDateTime.class).deepSerialize(ciVO);
 			restResponse = new StringBuilder(restResponse).insert(1, "success: true,").toString();
@@ -236,13 +236,13 @@ public class RegistrationController {
         headers.add("Content-Type", "application/json");
         try {
 			IndCourseTeacherVO ciVO = new JSONDeserializer<IndCourseTeacherVO>().use(null, IndCourseTeacherVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
-			log.debug("updateICTeacher, ciVO "+ReflectionToStringBuilder.toString(ciVO, ToStringStyle.MULTI_LINE_STYLE));
-			log.debug("updateICTeacher, principal "+ReflectionToStringBuilder.toString(request.getUserPrincipal(), ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("updateICTeacher, ciVO "+String.valueOf(ciVO));
+			log.debug("updateICTeacher, principal "+String.valueOf(request.getUserPrincipal()));
 			ciVO.setId(id);
 
 			ciVO = regService.saveICTeacher(ciVO);
 
-			log.debug("updateICTeacher, before serialize, ciVO "+ReflectionToStringBuilder.toString(ciVO, ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("updateICTeacher, before serialize, ciVO "+String.valueOf(ciVO));
 
  			String restResponse = new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("icts").transform(new LocalDateTimeTransformer("yyyy-MM-dd"), LocalDateTime.class).deepSerialize(ciVO);
 			restResponse = new StringBuilder(restResponse).insert(1, "success: true,").toString();
@@ -313,13 +313,13 @@ public class RegistrationController {
         headers.add("Content-Type", "application/json");
         try {
 			IndCCBasisVO ciVO = new JSONDeserializer<IndCCBasisVO>().use(null, IndCCBasisVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
-			log.debug("updateICCBasis, ciVO "+ReflectionToStringBuilder.toString(ciVO, ToStringStyle.MULTI_LINE_STYLE));
-			log.debug("updateICCBasis, principal "+ReflectionToStringBuilder.toString(request.getUserPrincipal(), ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("updateICCBasis, ciVO "+String.valueOf(ciVO));
+			log.debug("updateICCBasis, principal "+String.valueOf(request.getUserPrincipal()));
 			ciVO.setId(id);
 
 			ciVO = regService.saveICCBasis(ciVO);
 
-			log.debug("updateICCBasis, before serialize, ciVO "+ReflectionToStringBuilder.toString(ciVO, ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("updateICCBasis, before serialize, ciVO "+String.valueOf(ciVO));
 
  			String restResponse = new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("iccbs").transform(new LocalDateTimeTransformer("yyyy-MM-dd"), LocalDateTime.class).deepSerialize(ciVO);
 			restResponse = new StringBuilder(restResponse).insert(1, "success: true,").toString();
@@ -392,14 +392,14 @@ public class RegistrationController {
 
 	@RequestMapping("view/registrations")
     public String viewECreditBasis(@RequestParam(value = "billingdoc", required = true) Long docId, Model model, Principal principal, HttpServletRequest request) {
-		log.debug("viewDeaprtmentYearlyCred, model "+ReflectionToStringBuilder.toString(model, ToStringStyle.MULTI_LINE_STYLE));
+		log.debug("viewDeaprtmentYearlyCred, model "+String.valueOf(model));
 
 		try {
 
 
 			IndividualCourseCreditBasis bdoc = bdocRepo.findById(docId).get();
 
-			log.debug("viewDeaprtmentYearlyCred, bdoc "+ReflectionToStringBuilder.toString(bdoc, ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("viewDeaprtmentYearlyCred, bdoc "+String.valueOf(bdoc));
 
 /*
 			List<Examiner> examiners = new ArrayList<Examiner>();

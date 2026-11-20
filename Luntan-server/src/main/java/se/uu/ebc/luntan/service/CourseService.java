@@ -114,7 +114,7 @@ public class CourseService {
 		List<CourseInstanceVO> cVO = new ArrayList<CourseInstanceVO>();
 		try {
 			for (CourseInstance ci : ciRepo.findAll()) {
-				log.debug("getAllCourseInstances, ci "+ReflectionToStringBuilder.toString(ci, ToStringStyle.MULTI_LINE_STYLE));
+				log.debug("getAllCourseInstances, ci "+String.valueOf(ci));
  				cVO.add(new CourseInstanceVO(ci));
  			}
          	return cVO;
@@ -237,7 +237,7 @@ public class CourseService {
 
 		} catch (Exception e) {
 			log.error("toCourseInstance got a pesky exception: "+ e + e.getCause());
-			log.error(ReflectionToStringBuilder.toString(e.getStackTrace(), ToStringStyle.MULTI_LINE_STYLE));
+			log.error(String.valueOf(e.getStackTrace()));
 		} finally {
 			return ci;
 		}
@@ -253,7 +253,7 @@ public class CourseService {
 					if (edList != null) {
 						ci.setBalancedEconomyDoc(edList.get(0));
 						ciRepo.save(ci);
-						log.debug("To be balanced: " + ReflectionToStringBuilder.toString(ci, ToStringStyle.MULTI_LINE_STYLE));
+						log.debug("To be balanced: " + String.valueOf(ci));
 						log.debug("in document: " + edList.get(0).getYear() );
 					}
 				}

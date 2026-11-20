@@ -25,20 +25,20 @@ public class FundingModelRestController {
 
 	@Autowired
 	FundingModelService fmService;
-	
+
 	private record DeleteStatus (Boolean success, Long id) {}
 	private record CreateFundingModelStatus (Boolean success, FMVO fundingModel) {}
 	private record CreateFundingModelListStatus (Boolean success, List<FMVO> fundingModels) {};
-			
+
 
 	/* Funding models */
 
-    @GetMapping(value="rest/fundingmodels")
+    @GetMapping(value="rest/fundingmodelsNew")
     public ResponseEntity<CreateFundingModelListStatus> allFMs() {
 		log.debug("Looking for fundingmodels");
-		return ResponseEntity.ok(new CreateFundingModelListStatus (true, fmService.getAllFundingModels() )); 
+		return ResponseEntity.ok(new CreateFundingModelListStatus (true, fmService.getAllFundingModels() ));
     }
-/* 
+/*
 
 	@Secured({("ROLE_SUBJECTCOORDINATOR")})
     @RequestMapping(value="/fundingmodels/{id}", method = RequestMethod.PUT, headers = "Accept=application/json")

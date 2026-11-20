@@ -161,7 +161,7 @@ public class EconomyDocController {
         headers.add("Content-Type", "application/json");
         try {
 			EDGVO edVO = new JSONDeserializer<EDGVO>().use(null, EDGVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
-			log.debug("updateEDGrant, edVO "+ReflectionToStringBuilder.toString(edVO, ToStringStyle.MULTI_LINE_STYLE));
+//			log.debug("updateEDGrant, edVO "+String.valueOf(edVO));
 			edVO.setId(id);
 			edVO = edService.saveEDGrant(edVO);
 
@@ -180,7 +180,7 @@ public class EconomyDocController {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json");
         try {
-			EDGVO edVO = new JSONDeserializer<EDGVO>().use(null, EDGVO.class).use(LocalDateTime.class, new DateTransformer("yyyy-MM-dd") ).deserialize(json);
+			EDGVO edVO = new JSONDeserializer<EDGVO>().use(null, EDGVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
 			edVO = edService.saveEDGrant(edVO);
 
 
@@ -213,20 +213,21 @@ public class EconomyDocController {
 
 	/* Funding models */
 
+    /* GET rest/fundingmodels is now served by FundingModelRestController */
+
     @RequestMapping(value="rest/fundingmodels", method = RequestMethod.GET)
     @ResponseBody
     public ResponseEntity<String> allFMs() {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json; charset=utf-8");
         try {
-// 			return new ResponseEntity<String>(new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("fundingmodels").transform(new LocalDateTimeTransformer("yyyy-MM-dd"), "lastModifiedDate").deepSerialize(fmService.getAllFMs()), headers, HttpStatus.OK);
  			return new ResponseEntity<String>(new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("fundingmodels").transform(new LocalDateTimeTransformer("yyyy-MM-dd"), "lastModifiedDate").deepSerialize(fmRepo.findAll()), headers, HttpStatus.OK);
-// 			return new ResponseEntity<String>(new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("fundingmodels").deepSerialize(fmRepo.findAll()), headers, HttpStatus.OK);
 		} catch (Exception e) {
 			return new ResponseEntity<String>("{\"ERROR\":"+e.getMessage()+"\"}", headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
     }
+
 
 	@Secured({("ROLE_SUBJECTCOORDINATOR")})
     @RequestMapping(value="rest/fundingmodels/{id}", method = RequestMethod.PUT, headers = "Accept=application/json")
@@ -234,7 +235,7 @@ public class EconomyDocController {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json");
         try {
-			FundingModel fm = new JSONDeserializer<FundingModel>().use(null, FundingModel.class).use(LocalDateTime.class, new DateTransformer("yyyy-MM-dd") ).deserialize(json);
+			FundingModel fm = new JSONDeserializer<FundingModel>().use(null, FundingModel.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
 			fm = fmRepo.save(fm);
 
  			String restResponse = new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("fundingmodels").transform(new LocalDateTimeTransformer("yyyy-MM-dd"), "lastModifiedDate").deepSerialize(fm);
@@ -253,7 +254,7 @@ public class EconomyDocController {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json");
         try {
-			FundingModel fm = new JSONDeserializer<FundingModel>().use(null, FundingModel.class).use(LocalDateTime.class, new DateTransformer("yyyy-MM-dd") ).deserialize(json);
+			FundingModel fm = new JSONDeserializer<FundingModel>().use(null, FundingModel.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
 			fm = fmRepo.save(fm);
             RequestMapping a = (RequestMapping) getClass().getAnnotation(RequestMapping.class);
             headers.add("Location",uriBuilder.path(a.value()[0]+"/"+fm.getId().toString()).build().toUriString());
@@ -306,7 +307,7 @@ public class EconomyDocController {
         headers.add("Content-Type", "application/json");
         try {
 			EconomyDocVO edVO = new JSONDeserializer<EconomyDocVO>().use(null, EconomyDocVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
-			log.debug("updateED, edVO "+ReflectionToStringBuilder.toString(edVO, ToStringStyle.MULTI_LINE_STYLE));
+//			log.debug("updateED, edVO "+String.valueOf(edVO));
 			edVO.setId(id);
 			edVO = edService.saveEDoc(edVO);
 
@@ -325,7 +326,7 @@ public class EconomyDocController {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json");
         try {
-			EconomyDocVO edVO = new JSONDeserializer<EconomyDocVO>().use(null, EconomyDocVO.class).use(LocalDateTime.class, new DateTransformer("yyyy-MM-dd") ).deserialize(json);
+			EconomyDocVO edVO = new JSONDeserializer<EconomyDocVO>().use(null, EconomyDocVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
 			edVO = edService.saveEDoc(edVO);
 
 
@@ -360,7 +361,7 @@ public class EconomyDocController {
 
     @RequestMapping(value = "/view/examiners", method = RequestMethod.GET)
     public String viewExaminers(@RequestParam(value = "decision", required = true) Long examinerListingId, Model model, Principal principal, HttpServletRequest request) {
-			log.debug("viewExaminers, model "+ReflectionToStringBuilder.toString(model, ToStringStyle.MULTI_LINE_STYLE));
+//			log.debug("viewExaminers, model "+String.valueOf(model));
 
        try {
 
@@ -400,7 +401,7 @@ public class EconomyDocController {
 
     @RequestMapping(value = "/view/deptexaminers", method = RequestMethod.GET)
     public String viewDepartmentExaminers(@RequestParam(value = "decision", required = true) Long examinerListingId, Model model, Principal principal, HttpServletRequest request) {
-			log.debug("viewDepartmentExaminers, model "+ReflectionToStringBuilder.toString(model, ToStringStyle.MULTI_LINE_STYLE));
+//			log.debug("viewDepartmentExaminers, model "+String.valueOf(model));
 
        try {
 
@@ -552,7 +553,7 @@ public class EconomyDocController {
 
     @RequestMapping(value = "/view/adjustmentdoc", method = RequestMethod.GET)
     public String viewAdjustmentDoc(@RequestParam(value = "year", required = true) Integer year, Model model, Principal principal, HttpServletRequest request) {
-			log.debug("viewAdjustmentDoc, model "+ReflectionToStringBuilder.toString(model, ToStringStyle.MULTI_LINE_STYLE));
+//			log.debug("viewAdjustmentDoc, model "+String.valueOf(model));
        try {
 			Map<CourseGroup, Collection<CourseInstance>> ciMap = new HashMap<CourseGroup, Collection<CourseInstance>>();
 			EconomyDocument edoc = emRepo.findByYear(year);
@@ -594,7 +595,7 @@ for (CourseInstance ci : edoc.getBalancedCourseInstances()) {
 
     @RequestMapping(value = "/view/economydoc", method = RequestMethod.GET)
     public String viewEconomyDoc(@RequestParam(value = "year", required = true) Integer year, Model model, Principal principal, HttpServletRequest request) {
-			log.debug("viewEconomyDoc, model "+ReflectionToStringBuilder.toString(model, ToStringStyle.MULTI_LINE_STYLE));
+//			log.debug("viewEconomyDoc, model "+String.valueOf(model));
 
        try {
 			Map<CourseGroup, Collection<CourseInstance>> ciMap = new HashMap<CourseGroup, Collection<CourseInstance>>();
@@ -632,7 +633,7 @@ for (CourseInstance ci : edoc.getBalancedCourseInstances()) {
 
     @RequestMapping(value = "/view/supplementdoc", method = RequestMethod.GET)
     public String viewEconomyDocSupplement(@RequestParam(value = "year", required = true) Integer year, Model model, Principal principal, HttpServletRequest request) {
-			log.debug("viewEconomyDoc, model "+ReflectionToStringBuilder.toString(model, ToStringStyle.MULTI_LINE_STYLE));
+//			log.debug("viewEconomyDoc, model "+String.valueOf(model));
 
        try {
 			Map<CourseGroup, Collection<CourseInstance>> ciMap = new HashMap<CourseGroup, Collection<CourseInstance>>();
@@ -708,7 +709,7 @@ for (CourseInstance ci : edoc.getBalancedCourseInstances()) {
 
     @RequestMapping(value = "/view/adjusted", method = RequestMethod.GET)
     public String viewAdjusetdDoc(@RequestParam(value = "year", required = true) Integer year, Model model, Principal principal, HttpServletRequest request) {
-			log.debug("viewAdjustmentDoc, model "+ReflectionToStringBuilder.toString(model, ToStringStyle.MULTI_LINE_STYLE));
+//			log.debug("viewAdjustmentDoc, model "+String.valueOf(model));
        try {
 			Map<CourseGroup, Collection<CourseInstance>> ciMap = new HashMap<CourseGroup, Collection<CourseInstance>>();
 			EconomyDocument edoc = emRepo.findByYear(year);
@@ -912,7 +913,7 @@ for (CourseInstance ci : edoc.getBalancedCourseInstances()) {
 
     @RequestMapping(value = "/public/view/courseinstanceinfo", method = RequestMethod.GET)
     public String viewCourseInstanceInfo(@RequestParam(value = "year", required = true) Integer year, Model model, Principal principal, HttpServletRequest request) {
-			log.debug("viewDepartmentExaminers, model "+ReflectionToStringBuilder.toString(model, ToStringStyle.MULTI_LINE_STYLE));
+//			log.debug("viewDepartmentExaminers, model "+String.valueOf(model));
 
        try {
 /* Testing

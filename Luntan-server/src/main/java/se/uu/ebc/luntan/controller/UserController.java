@@ -27,6 +27,7 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 
 import flexjson.JSONDeserializer;
 import flexjson.JSONSerializer;
+import se.uu.ebc.luntan.util.DateNullTransformer;
 import flexjson.transformer.DateTransformer;
 
 import java.security.Principal;
@@ -94,7 +95,7 @@ public class UserController {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json");
         try {
-			UserVO pVO = new JSONDeserializer<UserVO>().use(null, UserVO.class).use(LocalDateTime.class, new DateTransformer("yyyy-MM-dd") ).deserialize(json);
+			UserVO pVO = new JSONDeserializer<UserVO>().use(null, UserVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
 			pVO = this.savePerson(pVO);
             RequestMapping a = (RequestMapping) getClass().getAnnotation(RequestMapping.class);
             headers.add("Location",uriBuilder.path(a.value()[0]+"/"+pVO.getId().toString()).build().toUriString());
@@ -164,7 +165,7 @@ public class UserController {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json; charset=utf-8");
         try {
-			log.debug("loggedInUser... "+ ReflectionToStringBuilder.toString(principal, ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("loggedInUser... "+ String.valueOf(principal));
 			if (principal == null) {
 				// Dummy for testing purposes
      			return new ResponseEntity<String>(new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("currentuser").deepSerialize(createDummyUser()), headers, HttpStatus.OK);

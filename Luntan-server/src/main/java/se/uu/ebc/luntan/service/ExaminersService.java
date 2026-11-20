@@ -129,7 +129,7 @@ public class ExaminersService {
     public ExaminerVO saveExaminer(ExaminerVO eVO) throws Exception {
     	Examiner ex = eVO.getId() == null ? toExaminer(eVO) : toExaminer(examinerRepo.findById(eVO.getId()).get(), eVO);
 
-		log.debug("saveExaminer, ex "+ReflectionToStringBuilder.toString(ex, ToStringStyle.MULTI_LINE_STYLE));
+		log.debug("saveExaminer, ex "+String.valueOf(ex));
 
     	// only update if examiner is not tied to decision
     	if (!ex.decided()) {
@@ -192,7 +192,7 @@ public class ExaminersService {
 			theList = new ExaminersWorkingList();
 			exwlRepo.save(theList);
 		} 
-		log.debug("getWorkingList, theList "+ReflectionToStringBuilder.toString(theList, ToStringStyle.MULTI_LINE_STYLE));
+		log.debug("getWorkingList, theList "+String.valueOf(theList));
 		
 		return theList;
 	}

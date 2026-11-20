@@ -86,7 +86,7 @@ public class BPService {
 			.collect(Collectors.toList());
 
 
-		log.debug("examinersOnLatestDecisionList, theList "+ReflectionToStringBuilder.toString(exl, ToStringStyle.MULTI_LINE_STYLE));
+		log.debug("examinersOnLatestDecisionList, theList "+String.valueOf(exl));
 
 		return exvoList;
 	}

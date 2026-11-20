@@ -161,7 +161,7 @@ public class CourseController {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json");
         try {
-			ProgrammeVO cVO = new JSONDeserializer<ProgrammeVO>().use(null, ProgrammeVO.class).use(LocalDateTime.class, new DateTransformer("yyyy-MM-dd") ).deserialize(json);
+			ProgrammeVO cVO = new JSONDeserializer<ProgrammeVO>().use(null, ProgrammeVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
 			cVO = progService.saveProgramme(cVO);
             RequestMapping a = (RequestMapping) getClass().getAnnotation(RequestMapping.class);
             headers.add("Location",uriBuilder.path(a.value()[0]+"/"+cVO.getId().toString()).build().toUriString());
@@ -235,7 +235,7 @@ public class CourseController {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json");
         try {
-			CourseVO cVO = new JSONDeserializer<CourseVO>().use(null, CourseVO.class).use(LocalDateTime.class, new DateTransformer("yyyy-MM-dd") ).deserialize(json);
+			CourseVO cVO = new JSONDeserializer<CourseVO>().use(null, CourseVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
 			cVO = courseService.saveCourse(cVO);
             RequestMapping a = (RequestMapping) getClass().getAnnotation(RequestMapping.class);
             headers.add("Location",uriBuilder.path(a.value()[0]+"/"+cVO.getId().toString()).build().toUriString());
@@ -290,9 +290,9 @@ public class CourseController {
         headers.add("Content-Type", "application/json");
         try {
 			CourseInstanceVO ciVO = new JSONDeserializer<CourseInstanceVO>().use(null, CourseInstanceVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
-			log.debug("updateCourseInstance, ciVO "+ReflectionToStringBuilder.toString(ciVO, ToStringStyle.MULTI_LINE_STYLE));
-			log.debug("updateCourseInstance, grantDistribution "+ReflectionToStringBuilder.toString(ciVO.getGrantDistribution(), ToStringStyle.MULTI_LINE_STYLE));
-			log.debug("updateCourseInstance, principal "+ReflectionToStringBuilder.toString(request.getUserPrincipal(), ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("updateCourseInstance, ciVO "+String.valueOf(ciVO));
+			log.debug("updateCourseInstance, grantDistribution "+String.valueOf(ciVO.getGrantDistribution()));
+			log.debug("updateCourseInstance, principal "+String.valueOf(request.getUserPrincipal()));
 			ciVO.setId(id);
 
 			/* If role is STAFFDIRECTOR, only allow updating course leader */
@@ -303,7 +303,7 @@ public class CourseController {
 				ciVO = courseService.saveCourseInstance(ciVO);
 			}
 
-			log.debug("updateCourseInstance, before serialize, ciVO "+ReflectionToStringBuilder.toString(ciVO, ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("updateCourseInstance, before serialize, ciVO "+String.valueOf(ciVO));
 
  			String restResponse = new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("cis").transform(new LocalDateTimeTransformer("yyyy-MM-dd"), LocalDateTime.class).deepSerialize(ciVO);
 			restResponse = new StringBuilder(restResponse).insert(1, "success: true,").toString();
@@ -324,9 +324,9 @@ public class CourseController {
         headers.add("Content-Type", "application/json");
         try {
 			CourseInstanceVO ciVO = new JSONDeserializer<CourseInstanceVO>().use(null, CourseInstanceVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
-			log.debug("createCourseInstance, before save, ciVO "+ReflectionToStringBuilder.toString(ciVO, ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("createCourseInstance, before save, ciVO "+String.valueOf(ciVO));
 			ciVO = courseService.saveCourseInstance(ciVO);
-			log.debug("createCourseInstance, after save, ciVO "+ReflectionToStringBuilder.toString(ciVO, ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("createCourseInstance, after save, ciVO "+String.valueOf(ciVO));
 
             RequestMapping a = (RequestMapping) getClass().getAnnotation(RequestMapping.class);
             headers.add("Location",uriBuilder.path(a.value()[0]+"/"+ciVO.getId().toString()).build().toUriString());
@@ -360,7 +360,7 @@ public class CourseController {
 	@Secured({("ROLE_REGISTRATIONUPDATER")})
 	@RequestMapping(value = "/bulk/cibycsv", method = RequestMethod.GET)
     public String viewCSVCIUploadRequest(@RequestParam(value = "year", required = true) Integer year, Model model, HttpServletRequest request) {
-		log.debug("viewCSVCIUploadRequest: " + ReflectionToStringBuilder.toString(model, ToStringStyle.MULTI_LINE_STYLE));
+		log.debug("viewCSVCIUploadRequest: " + String.valueOf(model));
 		try {
 			CourseInstancesCSVUploadFB fb = new CourseInstancesCSVUploadFB();
   			fb.setYear(year);
@@ -368,7 +368,7 @@ public class CourseController {
 
 			model.addAttribute("years",edRepo.getYears());
  			model.addAttribute("formValues",fb);
-			log.debug("viewCSVCIUploadRequest: " + ReflectionToStringBuilder.toString(model, ToStringStyle.MULTI_LINE_STYLE));
+			log.debug("viewCSVCIUploadRequest: " + String.valueOf(model));
 
 			return "ViewCSVCIUpload";
 
@@ -382,9 +382,9 @@ public class CourseController {
 	@RequestMapping(value="/bulk/requestUpdateRegsFromCSV", method = RequestMethod.POST, headers = "Accept=application/json")
     public String requestUpdateRegsFromCSV(Model model, HttpServletRequest request, HttpServletResponse response, final CourseInstancesCSVUploadFB formValues) {
 
-		log.debug("FormValues: " + ReflectionToStringBuilder.toString(formValues, ToStringStyle.MULTI_LINE_STYLE));
-		log.debug("Model: " + ReflectionToStringBuilder.toString(model, ToStringStyle.MULTI_LINE_STYLE));
-		log.debug("Request: " + ReflectionToStringBuilder.toString(request, ToStringStyle.MULTI_LINE_STYLE));
+		log.debug("FormValues: " + String.valueOf(formValues));
+		log.debug("Model: " + String.valueOf(model));
+		log.debug("Request: " + String.valueOf(request));
 
        // validate file
         if (formValues.getCiFile().isEmpty()) {
@@ -419,7 +419,7 @@ public class CourseController {
 
 //					CourseInstance lci = ciRepo.findByInstanceCodeAndEconomyDoc(ci.getInstanceCode(), edoc);
 					CourseInstance lci = ciRepo.findByInstanceCodeAndCourseCodeAndEconomyDoc(ci.getInstanceCode(), ci.getCourseCode(), edoc);
-					log.debug("From instanceCode: " + ReflectionToStringBuilder.toString(lci, ToStringStyle.MULTI_LINE_STYLE));
+					log.debug("From instanceCode: " + String.valueOf(lci));
 					if (lci == null) {
 						if ( counts.get(ci.getCourseCode()) > 1 ) {
 							ci.setStatus(UpdateStatus.MULTIPLEQUERY);
@@ -487,7 +487,7 @@ public class CourseController {
         headers.add("Content-Type", "application/json");
         try {
 			ExaminerVO exVO = new JSONDeserializer<ExaminerVO>().use(null, ExaminerVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
-//			log.debug("updateExaminer, exVO "+ReflectionToStringBuilder.toString(exVO, ToStringStyle.MULTI_LINE_STYLE));
+//			log.debug("updateExaminer, exVO "+String.valueOf(exVO));
 			exVO.setId(id);
 			exVO = examinerService.saveExaminer(exVO);
 
@@ -508,7 +508,7 @@ public class CourseController {
         headers.add("Content-Type", "application/json");
         try {
 			ExaminerVO exVO = new JSONDeserializer<ExaminerVO>().use(null, ExaminerVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
-//			log.debug("createExaminer, exVO "+ReflectionToStringBuilder.toString(exVO, ToStringStyle.MULTI_LINE_STYLE));
+//			log.debug("createExaminer, exVO "+String.valueOf(exVO));
 			exVO = examinerService.saveExaminer(exVO);
             RequestMapping a = (RequestMapping) getClass().getAnnotation(RequestMapping.class);
             headers.add("Location",uriBuilder.path(a.value()[0]+"/"+exVO.getId().toString()).build().toUriString());
@@ -582,7 +582,7 @@ public class CourseController {
         headers.add("Content-Type", "application/json");
         try {
 			ExListVO exVO = new JSONDeserializer<ExListVO>().use(null, ExListVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
-//			log.debug("updateExaminer, exVO "+ReflectionToStringBuilder.toString(exVO, ToStringStyle.MULTI_LINE_STYLE));
+//			log.debug("updateExaminer, exVO "+String.valueOf(exVO));
 			exVO.setId(id);
 			exVO = examinerService.updateExaminersDecision(exVO);
 
@@ -603,7 +603,7 @@ public class CourseController {
         headers.add("Content-Type", "application/json");
         try {
 			ExListVO exVO = new JSONDeserializer<ExListVO>().use(null, ExListVO.class).use(LocalDateTime.class, new DateNullTransformer("yyyy-MM-dd") ).deserialize(json);
-//			log.debug("createExaminerList, exVO "+ReflectionToStringBuilder.toString(exVO, ToStringStyle.MULTI_LINE_STYLE));
+//			log.debug("createExaminerList, exVO "+String.valueOf(exVO));
 			exVO = examinerService.createExaminersDecision(exVO);
             RequestMapping a = (RequestMapping) getClass().getAnnotation(RequestMapping.class);
             headers.add("Location",uriBuilder.path(a.value()[0]+"/"+exVO.getId().toString()).build().toUriString());
