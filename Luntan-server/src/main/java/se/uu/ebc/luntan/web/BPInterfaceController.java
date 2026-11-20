@@ -2,6 +2,7 @@ package se.uu.ebc.luntan.web;
  
 import flexjson.JSONDeserializer;
 import flexjson.JSONSerializer;
+import se.uu.ebc.luntan.util.LocalDateTimeTransformer;
 import flexjson.transformer.DateTransformer;
 
 import java.lang.Number;
@@ -113,7 +114,7 @@ public class BPInterfaceController {
  				.prettyPrint(true)
  				.exclude("*.class")
  				.rootName("courseinstances")
- 				.transform(new DateTransformer("yyyy-MM-dd"), "lastModifiedDate")
+ 				.transform(new LocalDateTimeTransformer("yyyy-MM-dd"), "lastModifiedDate")
  				.serialize(ciRepo.findByEconomyDoc( ed ).stream()
  					.collect(Collectors
  						.toMap(CourseInstance::getShortDesignation, CourseInstance::computeRoundedGrants
@@ -140,7 +141,7 @@ public class BPInterfaceController {
  				.prettyPrint(true)
  				.exclude("*.class")
  				.rootName("examiners")
- 				.transform(new DateTransformer("yyyy-MM-dd"), "lastModifiedDate")
+ 				.transform(new LocalDateTimeTransformer("yyyy-MM-dd"), "lastModifiedDate")
  				.serialize(exVO)
  			, headers, HttpStatus.OK);
 		} catch (Exception e) {
