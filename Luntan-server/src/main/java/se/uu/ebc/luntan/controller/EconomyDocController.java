@@ -1,4 +1,4 @@
-package se.uu.ebc.luntan.web;
+package se.uu.ebc.luntan.controller;
 
 
 //import org.springframework.web.bind.annotation.RestController;
@@ -74,6 +74,9 @@ import se.uu.ebc.luntan.service.ExaminersService;
 import se.uu.ebc.luntan.entity.CourseInstance;
 import se.uu.ebc.luntan.entity.EconomyDocument;
 import se.uu.ebc.luntan.entity.FundingModel;
+import se.uu.ebc.luntan.controller.view.CourseInstancesExcel;
+import se.uu.ebc.luntan.controller.view.EconomyDocExcel;
+import se.uu.ebc.luntan.controller.view.ExaminersExcel;
 import se.uu.ebc.luntan.entity.Course;
 import se.uu.ebc.luntan.entity.Programme;
 import se.uu.ebc.luntan.entity.ExaminersList;
@@ -90,10 +93,6 @@ import se.uu.ebc.luntan.vo.EconomyDocVO;
 import se.uu.ebc.luntan.vo.EDGVO;
 
 import se.uu.ebc.luntan.util.DateNullTransformer;
-
-import se.uu.ebc.luntan.web.view.EconomyDocExcel;
-import se.uu.ebc.luntan.web.view.ExaminersExcel;
-import se.uu.ebc.luntan.web.view.CourseInstancesExcel;
 
 @Slf4j
 @Controller
