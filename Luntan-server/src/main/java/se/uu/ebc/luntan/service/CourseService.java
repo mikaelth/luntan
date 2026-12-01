@@ -10,8 +10,10 @@ import java.util.Calendar;
 
 import se.uu.ebc.luntan.entity.CourseInstance;
 import se.uu.ebc.luntan.entity.IndividualYearlyCourse;
+import se.uu.ebc.luntan.entity.IndividualYearlyTUNDegreeCourse;
 import se.uu.ebc.luntan.entity.Course;
 import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.luntan.enums.CourseType;
 import se.uu.ebc.luntan.entity.EconomyDocument;
 import se.uu.ebc.luntan.vo.CourseInstanceVO;
 import se.uu.ebc.luntan.vo.CourseVO;
@@ -185,7 +187,11 @@ public class CourseService {
 	private CourseInstance toCourseInstance (CourseInstanceVO cVO) throws Exception {
 		CourseInstance ci;
 		if (cVO.isIndividualYearlyCourse()) {
-			ci = new IndividualYearlyCourse();
+			if (courseRepo.findById(cVO.getCourseId()).get().getCourseType().equals(CourseType.DEGREE_T)) {
+				ci = new IndividualYearlyTUNDegreeCourse();
+			} else {
+				ci = new IndividualYearlyCourse();
+			}
 		} else {
 			ci = new CourseInstance();
 		}
