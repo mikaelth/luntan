@@ -4,12 +4,22 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.*;
 
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.Department;
 
 import lombok.extern.slf4j.Slf4j;
 
-import se.uu.ebc.luntan.enums.*;
-import se.uu.ebc.luntan.aux.GrantMaps;
+import se.uu.ebc.enums.CIDesignation;
+import se.uu.ebc.luntan.enums.CourseGroup;
+import se.uu.ebc.luntan.enums.CourseType;
+import se.uu.ebc.luntan.enums.DiffKind;
+import se.uu.ebc.luntan.enums.EDGKind;
+import se.uu.ebc.luntan.enums.EduBoard;
+import se.uu.ebc.luntan.enums.IndCourseTeacherKind;
+import se.uu.ebc.luntan.enums.StudentModelNumberCase;
+import se.uu.ebc.luntan.enums.UpdateStatus;
+import se.uu.ebc.luntan.enums.UserRoleType;
+
+//import se.uu.ebc.luntan.aux.GrantMaps;
 
 @Slf4j
 public class GrantMaps {

@@ -24,6 +24,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
 import lombok.Data;
 
+import se.uu.ebc.enums.Department;
 import se.uu.ebc.luntan.enums.*;
 // import se.uu.ebc.luntan.aux.GrantMaps;
 // 

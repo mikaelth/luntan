@@ -58,6 +58,7 @@ import com.opencsv.bean.CsvToBeanBuilder;
 import se.uu.ebc.luntan.service.CourseService;
 import se.uu.ebc.luntan.service.ProgrammeService;
 import se.uu.ebc.luntan.service.ExaminersService;
+import se.uu.ebc.luntan.service.bp.BPCourseService;
 
 import se.uu.ebc.luntan.entity.Course;
 import se.uu.ebc.luntan.entity.Programme;
@@ -120,6 +121,8 @@ public class CourseController {
 	@Autowired
 	EconomyDocumentRepo edocRepo;
 
+	@Autowired
+	BPCourseService bpCourseService;
 
 	/* Programmes */
 
@@ -302,6 +305,8 @@ public class CourseController {
 			} else {
 				ciVO = courseService.saveCourseInstance(ciVO);
 			}
+		
+bpCourseService.updateCourseInstance(ciVO);
 
 			log.debug("updateCourseInstance, before serialize, ciVO "+String.valueOf(ciVO));
 

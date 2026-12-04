@@ -24,7 +24,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import se.uu.ebc.luntan.entity.CourseInstance;
 import se.uu.ebc.luntan.entity.EconomyDocument;
 import se.uu.ebc.luntan.entity.EconomyDocGrant;
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.Department;
 
 public class EconomyDocExcel extends AbstractXlsView
 {

@@ -26,7 +26,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.EnumType;
 
 
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.Department;
 import se.uu.ebc.luntan.enums.CourseGroup;
 import se.uu.ebc.luntan.aux.GrantMaps;
 

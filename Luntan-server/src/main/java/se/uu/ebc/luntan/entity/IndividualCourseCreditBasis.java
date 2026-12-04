@@ -30,7 +30,7 @@ import jakarta.persistence.EnumType;
 import java.util.Set;
 import java.util.HashSet;
 
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.Department;
 import se.uu.ebc.luntan.enums.CourseGroup;
 import se.uu.ebc.luntan.aux.GrantMaps;
 

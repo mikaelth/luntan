@@ -66,6 +66,7 @@ import se.uu.ebc.luntan.entity.ExaminersDecision;
 import se.uu.ebc.luntan.entity.ExaminersList;
 import se.uu.ebc.luntan.entity.FundingModel;
 import se.uu.ebc.luntan.entity.Programme;
+import se.uu.ebc.enums.Department;
 import se.uu.ebc.luntan.enums.*;
 import se.uu.ebc.luntan.repo.CourseInstanceRepo;
 import se.uu.ebc.luntan.repo.CourseRepo;

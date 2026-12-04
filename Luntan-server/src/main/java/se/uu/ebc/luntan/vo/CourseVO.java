@@ -4,7 +4,7 @@ package se.uu.ebc.luntan.vo;
 import se.uu.ebc.luntan.entity.Course;
 import se.uu.ebc.luntan.enums.CourseGroup;
 import se.uu.ebc.luntan.enums.EduBoard;
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.Department;
 import se.uu.ebc.luntan.enums.CourseType;
 
 import lombok.extern.slf4j.Slf4j;

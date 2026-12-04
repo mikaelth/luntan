@@ -2,7 +2,7 @@ package se.uu.ebc.luntan.vo;
 
 
 import se.uu.ebc.luntan.entity.IndividualCourseRegistration;
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.Department;
 import java.time.LocalDateTime;
 
 import lombok.extern.slf4j.Slf4j;

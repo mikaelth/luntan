@@ -7,6 +7,7 @@ import jakarta.persistence.DiscriminatorValue;
 import lombok.extern.slf4j.Slf4j;
 import lombok.Data;
 
+import se.uu.ebc.enums.Department;
 import se.uu.ebc.luntan.enums.*;
 
 

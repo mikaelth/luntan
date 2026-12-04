@@ -27,7 +27,7 @@ import se.uu.ebc.luntan.entity.EconomyDocGrant;
 import se.uu.ebc.luntan.entity.IndividualCourseCreditBasis;
 import se.uu.ebc.luntan.entity.IndividualCourseRegistration;
 import se.uu.ebc.luntan.entity.IndividualCourseTeacher;
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.Department;
 
 public class BillingExcelDoc extends AbstractXlsView
 {

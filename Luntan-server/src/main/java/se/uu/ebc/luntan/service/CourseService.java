@@ -12,7 +12,7 @@ import se.uu.ebc.luntan.entity.CourseInstance;
 import se.uu.ebc.luntan.entity.IndividualYearlyCourse;
 import se.uu.ebc.luntan.entity.IndividualYearlyTUNDegreeCourse;
 import se.uu.ebc.luntan.entity.Course;
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.Department;
 import se.uu.ebc.luntan.enums.CourseType;
 import se.uu.ebc.luntan.entity.EconomyDocument;
 import se.uu.ebc.luntan.vo.CourseInstanceVO;

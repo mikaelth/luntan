@@ -15,7 +15,7 @@ import static java.util.stream.Collectors.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.Department;
 import se.uu.ebc.luntan.enums.IndCourseTeacherKind;
 
 import se.uu.ebc.luntan.entity.IndividualYearlyCourse;

@@ -4,7 +4,7 @@ import java.util.Set;
 import java.util.HashSet;
 
 import se.uu.ebc.luntan.entity.EconomyDocument;
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.Department;
 
 import lombok.extern.slf4j.Slf4j;
 import lombok.Data;

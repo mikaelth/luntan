@@ -21,6 +21,7 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 
+import se.uu.ebc.enums.Department;
 import se.uu.ebc.luntan.enums.*;
 
 

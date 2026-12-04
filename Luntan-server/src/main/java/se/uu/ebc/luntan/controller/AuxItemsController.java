@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import se.uu.ebc.enums.Department;
+import se.uu.ebc.enums.CIDesignation;
 import se.uu.ebc.luntan.enums.*;
 import se.uu.ebc.luntan.repo.EconomyDocumentRepo;
 

@@ -85,7 +85,7 @@ import se.uu.ebc.luntan.entity.Examiner;
 import se.uu.ebc.ldap.Staff;
 
 import se.uu.ebc.luntan.enums.CourseGroup;
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.Department;
 import se.uu.ebc.luntan.enums.EduBoard;
 import se.uu.ebc.luntan.enums.DiffKind;
 

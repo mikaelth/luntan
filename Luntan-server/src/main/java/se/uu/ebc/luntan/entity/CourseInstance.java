@@ -42,8 +42,12 @@ import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import lombok.AccessLevel;
 
-import se.uu.ebc.luntan.enums.*;
+import se.uu.ebc.enums.Department;
+import se.uu.ebc.enums.CIDesignation;
+import se.uu.ebc.luntan.enums.StudentModelNumberCase;
 import se.uu.ebc.luntan.aux.GrantMaps;
+
+//import se.uu.ebc.luntan.enums.*;
 
 import module java.naming;
 

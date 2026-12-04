@@ -7,8 +7,8 @@ import java.util.ArrayList;
 
 import se.uu.ebc.luntan.entity.CourseInstance;
 import se.uu.ebc.luntan.entity.Examiner;
-import se.uu.ebc.luntan.enums.CIDesignation;
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.CIDesignation;
+import se.uu.ebc.enums.Department;
 import se.uu.ebc.luntan.enums.StudentModelNumberCase;
 
 import java.util.stream.Collectors;

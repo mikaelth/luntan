@@ -1,7 +1,7 @@
 package se.uu.ebc.luntan.vo;
 
 import se.uu.ebc.luntan.enums.IndCourseTeacherKind;
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.Department;
 
 import se.uu.ebc.luntan.entity.IndividualCourseTeacher;
 

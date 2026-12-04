@@ -27,7 +27,7 @@ import se.uu.ebc.luntan.entity.Examiner;
 import se.uu.ebc.luntan.entity.ExaminersList;
 import se.uu.ebc.luntan.entity.CourseInstance;
 import se.uu.ebc.luntan.entity.EconomyDocument;
-import se.uu.ebc.luntan.enums.Department;
+import se.uu.ebc.enums.Department;
 
 public class CourseInstancesExcel extends AbstractXlsView
 {
