@@ -24,6 +24,8 @@ import org.springframework.ldap.core.LdapTemplate;
 import org.springframework.ldap.core.support.LdapContextSource;
 
 import org.springframework.scheduling.annotation.EnableScheduling;
+import org.springframework.scheduling.annotation.EnableAsync;
+import org.springframework.context.annotation.Configuration;
 
 
 import org.springframework.transaction.annotation.EnableTransactionManagement;
@@ -35,28 +37,26 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.view.InternalResourceViewResolver;
 import org.springframework.web.servlet.view.RedirectView;
 
-
-
-
 import se.uu.ebc.luntan.security.AuditorAwareImpl;
 import se.uu.ebc.luntan.security.LuntanMethodSecurityConfig;
 import se.uu.ebc.luntan.security.LuntanSecurityConfig;
 import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
-@EnableLdapRepositories(basePackages = "se.uu.ebc.ldap")
-//@PropertySource("classpath:application.properties")
-@EnableTransactionManagement
-//@EnableJpaAuditing(auditorAwareRef="auditorProvider")
-@EnableScheduling
-//@EnableAutoConfiguration
-// @Configuration
-// @EnableWebMvc //Disable this and file upload will not work; enable and static will not work.
-@RestController("/")
-@SpringBootApplication
 @CrossOrigin(origins = "http://localhost:1841")
-//@Import({StaticResourceConfiguration.class, LuntanSecurityConfig.class, LuntanMethodSecurityConfig.class})
+@EnableLdapRepositories(basePackages = "se.uu.ebc.ldap")
+@EnableScheduling
+@EnableTransactionManagement
+@EnableAsync
+@RestController("/")
+@Slf4j
+@SpringBootApplication
+@Configuration
+// @EnableWebMvc //Disable this and file upload will not work; enable and static will not work.
 //@ComponentScan(basePackages = {"se.uu.ebc.luntan.service","se.uu.ebc.luntan.web","se.uu.ebc.luntan.security"})
+//@EnableAutoConfiguration
+//@EnableJpaAuditing(auditorAwareRef="auditorProvider")
+//@Import({StaticResourceConfiguration.class, LuntanSecurityConfig.class, LuntanMethodSecurityConfig.class})
+//@PropertySource("classpath:application.properties")
 public class Luntan extends SpringBootServletInitializer { /* Deploying to Tomcat container */
 
 	private static String trustPath = System.getenv("JAVA_HOME") + "/jre/lib/security/cacerts";
@@ -86,7 +86,7 @@ public class Luntan extends SpringBootServletInitializer { /* Deploying to Tomca
     }
 
 
-/* 
+/*
     @Bean
     public LdapContextSource contextSource() {
         LdapContextSource contextSource = new LdapContextSource();
@@ -100,7 +100,7 @@ public class Luntan extends SpringBootServletInitializer { /* Deploying to Tomca
 	@Bean
 	public LdapContextSource contextSource() {
 		LdapContextSource contextSource = new LdapContextSource();
-		
+
 		contextSource.setUrl(env.getRequiredProperty("ldap.urls"));
 
 		contextSource.setBase(
@@ -110,7 +110,7 @@ public class Luntan extends SpringBootServletInitializer { /* Deploying to Tomca
 		  env.getRequiredProperty("ldap.principal"));
 		contextSource.setPassword(
 		  env.getRequiredProperty("ldap.password"));
-		
+
 		return contextSource;
 	}
 
