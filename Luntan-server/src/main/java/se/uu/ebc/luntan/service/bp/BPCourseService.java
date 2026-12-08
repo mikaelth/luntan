@@ -11,10 +11,13 @@ import java.time.Instant;
 
 import se.uu.ebc.rec.CourseInstanceRec;
 import se.uu.ebc.rec.CourseInstanceRecBuilder;
-import se.uu.ebc.luntan.vo.CourseInstanceVO;
+//import se.uu.ebc.luntan.vo.CourseInstanceVO;
 import se.uu.ebc.enums.Department;
 import se.uu.ebc.enums.EventType;
 import se.uu.ebc.util.HmacUtils;
+
+import se.uu.ebc.luntan.repo.CourseInstanceRepo;
+import se.uu.ebc.luntan.entity.CourseInstance;
 
 import org.springframework.web.client.RestClient;
 
@@ -24,48 +27,54 @@ import org.springframework.web.client.RestClient;
 @Slf4j
 public class BPCourseService {
 
-    @Value("${webhook.internal.secret}")
-    private String sharedSecret;
+    private final RestClient signedRestClient;
+	private final CourseInstanceRepo ciRepo;
+	
+    public BPCourseService(RestClient signedRestClient, CourseInstanceRepo ciRepo) {
+        this.signedRestClient = signedRestClient;
+        this.ciRepo = ciRepo;
+    }
 
-    private final RestClient restClient = RestClient.create();
-    private final String consumerWebhookUrl = "http://localhost:8081/rest/cis/webhook-endpoint";
+    private final String consumerWebhookUrl = "/cis/webhook-endpoint";
 
 
  	/* CourseInstances */
 
+	public void createCourseInstance(Long id) {
+		sendToBP(EventType.CREATE, id);
+	}
 
-	public void updateCourseInstance(CourseInstanceVO ciVO) {
+	public void updateCourseInstance(Long id) {
+		sendToBP(EventType.UPDATE, id);
+	}
 
+	private void sendToBP (EventType eventType, Long id){
+	
     	String timestamp = String.valueOf(Instant.now().getEpochSecond());
+		CourseInstance ci = ciRepo.findById(id).orElseThrow();
 
-		log.debug("The scret {} used at {}",sharedSecret,timestamp);
-		
-		CourseInstanceRec ci = CourseInstanceRecBuilder.builder()
-			.eventType(EventType.UPDATE)
-			.year(ciVO.getCiDesignation().substring(0,4))
-			.ciDesignation(ciVO.getCiDesignation())
-			.courseId(ciVO.getCourseId())
-			.courseLeader(ciVO.getCourseLeader())
-			.extraDesignation(ciVO.getExtraDesignation())
-			.instanceCode(ciVO.getInstanceCode())
-			.note(ciVO.getNote())
-			.grantDistribution(ciVO.getGrantDistribution())
+		CourseInstanceRec cir = CourseInstanceRecBuilder.builder()
+			.eventType(eventType)
+			.year(ci.getEconomyDoc().getYear())
+			.courseId(ci.getCourse().getId())
+			.courseLeader(ci.getCourseLeader())
+			.extraDesignation(ci.getExtraDesignation())
+			.instanceCode(ci.getInstanceCode())
+			.note(ci.getNote())
+			.grantDistribution(ci.getGrantDistribution())
 			.build();
-
-    	String signature = HmacUtils.computeHmacSha256(timestamp + "." + ci, sharedSecret);
-
+		
         try {
-            restClient.post()
+            signedRestClient.post()
                 .uri(consumerWebhookUrl)
-                .body(ci)
+                .body(cir)
 				.contentType(MediaType.APPLICATION_JSON)
 				.header("X-Webhook-Timestamp", timestamp)
-				.header("X-Webhook-Signature", signature)
                 .retrieve()
                 .toBodilessEntity();
-            log.info("Webhook sent successfully for event: {}" + ci.eventType());
+            log.info("Webhook sent successfully for event: {}" + cir.eventType());
         } catch (Exception e) {
-            log.debug("Failed to send webhook for event: {}. Error: {}", ci.eventType(),e.getMessage());
+            log.debug("Failed to send webhook for event: {}. Error: {}", cir.eventType(),e.getMessage());
         }
 	}
 }

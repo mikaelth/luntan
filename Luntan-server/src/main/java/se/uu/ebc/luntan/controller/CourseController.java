@@ -306,12 +306,13 @@ public class CourseController {
 				ciVO = courseService.saveCourseInstance(ciVO);
 			}
 		
-bpCourseService.updateCourseInstance(ciVO);
 
 			log.debug("updateCourseInstance, before serialize, ciVO "+String.valueOf(ciVO));
 
  			String restResponse = new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("cis").transform(new LocalDateTimeTransformer("yyyy-MM-dd"), LocalDateTime.class).deepSerialize(ciVO);
 			restResponse = new StringBuilder(restResponse).insert(1, "success: true,").toString();
+
+			bpCourseService.updateCourseInstance(id);
 
             return new ResponseEntity<String>(restResponse, headers, HttpStatus.OK);
 
@@ -338,6 +339,8 @@ bpCourseService.updateCourseInstance(ciVO);
 
  			String restResponse = new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("cis").transform(new LocalDateTimeTransformer("yyyy-MM-dd"), LocalDateTime.class).deepSerialize(ciVO);
 			restResponse = new StringBuilder(restResponse).insert(1, "success: true,").toString();
+
+			bpCourseService.createCourseInstance(ciVO.getId());
 
             return new ResponseEntity<String>(restResponse, headers, HttpStatus.CREATED);
         } catch (Exception e) {

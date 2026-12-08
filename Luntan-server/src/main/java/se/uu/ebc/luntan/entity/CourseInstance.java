@@ -259,6 +259,7 @@ public class CourseInstance  extends Auditable implements Comparable<CourseInsta
 
 	}
 
+	
 	public Map<Department,Float> computeGrants() {
 		log.debug("computeGrants()");
 		return computeGrantDist(computeCIGrant());
