@@ -29,7 +29,7 @@ public class BPCourseService {
 
     private final RestClient signedRestClient;
 	private final CourseInstanceRepo ciRepo;
-	
+
     public BPCourseService(RestClient signedRestClient, CourseInstanceRepo ciRepo) {
         this.signedRestClient = signedRestClient;
         this.ciRepo = ciRepo;
@@ -49,7 +49,7 @@ public class BPCourseService {
 	}
 
 	private void sendToBP (EventType eventType, Long id){
-	
+
     	String timestamp = String.valueOf(Instant.now().getEpochSecond());
 		CourseInstance ci = ciRepo.findById(id).orElseThrow();
 
@@ -63,13 +63,13 @@ public class BPCourseService {
 			.note(ci.getNote())
 			.grantDistribution(ci.getGrantDistribution())
 			.build();
-		
+
         try {
             signedRestClient.post()
                 .uri(consumerWebhookUrl)
                 .body(cir)
 				.contentType(MediaType.APPLICATION_JSON)
-				.header("X-Webhook-Timestamp", timestamp)
+//				.header("X-Webhook-Timestamp", timestamp)
                 .retrieve()
                 .toBodilessEntity();
             log.info("Webhook sent successfully for event: {}" + cir.eventType());
