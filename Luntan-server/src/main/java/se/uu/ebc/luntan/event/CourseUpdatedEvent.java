@@ -1,4 +1,4 @@
-package se.uu.ebc.luntan.events;
+package se.uu.ebc.luntan.event;
 
 import se.uu.ebc.enums.EventType;
 

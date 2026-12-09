@@ -10,28 +10,31 @@ import org.springframework.transaction.annotation.Transactional;
 import se.uu.ebc.luntan.entity.CourseInstance;
 import se.uu.ebc.luntan.entity.EconomyDocument;
 import se.uu.ebc.luntan.enums.EduBoard;
+import se.uu.ebc.enums.EventType;
+import se.uu.ebc.rec.CourseInstanceRec;
 
 import java.util.List;
 import java.util.Set;
+import java.util.Optional;
 
 @Repository
 @Transactional(readOnly = false)
 public interface CourseInstanceRepo extends JpaRepository<CourseInstance, Long>, JpaSpecificationExecutor<CourseInstance>{
 
-//    public CourseInstance findById(Long id);  
- 
+//    public CourseInstance findById(Long id);
+
 	@Query("SELECT ci FROM CourseInstance AS ci WHERE ci.economyDoc = ?1")
 	public List<CourseInstance> findByEconomyDoc(EconomyDocument ed);
 
 	@Query("SELECT ci FROM CourseInstance AS ci WHERE (ci.balanceRequest=true AND ci.balancedEconomyDoc IS NULL)")
 	public List<CourseInstance> findBalanceRequestedNotHandled();
- 
+
 	@Query("SELECT ci FROM CourseInstance AS ci WHERE (ci.economyDoc = ?1 AND (ci.economyDoc.locked = false OR ci.economyDoc.lockDate > ci.creationDate))")
 	public List<CourseInstance> findRegularByEconomyDoc(EconomyDocument ed);
 
 	@Query("SELECT ci FROM CourseInstance AS ci WHERE (ci.economyDoc = ?1 AND ci.economyDoc.locked = true AND ci.creationDate > ci.economyDoc.lockDate)")
 	public List<CourseInstance> findSupplementaryByEconomyDoc(EconomyDocument ed);
-	
+
 //	@Query("SELECT ci FROM CourseInstance AS ci WHERE ci.economyDoc = ?1")
 	public CourseInstance findByInstanceCodeAndEconomyDoc(String instanceCode, EconomyDocument edoc);
 
@@ -46,5 +49,8 @@ public interface CourseInstanceRepo extends JpaRepository<CourseInstance, Long>,
 
 	@Query("SELECT distinct ci.course.board FROM CourseInstance AS ci WHERE (ci.economyDoc = ?1)")
 	public Set<EduBoard> findExamEDUBoards(EconomyDocument edoc);
+
+	@Query("SELECT ci from CourseInstance AS ci JOIN FETCH ci.grantDistribution AS cig  WHERE ci.id = ?1")
+	public Optional<CourseInstance> findForBP (Long id);
 
 }

@@ -3,7 +3,6 @@ package se.uu.ebc.luntan.service.bp;
 
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.MediaType;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -18,10 +17,13 @@ import se.uu.ebc.util.HmacUtils;
 
 import se.uu.ebc.luntan.repo.CourseInstanceRepo;
 import se.uu.ebc.luntan.entity.CourseInstance;
+import se.uu.ebc.luntan.event.CourseInstanceUpdatedEvent;
+import se.uu.ebc.luntan.mapping.CourseInstanceBPMapper;
 
 import org.springframework.web.client.RestClient;
-
-
+import org.springframework.context.event.EventListener;
+import org.springframework.http.MediaType;
+import org.springframework.scheduling.annotation.Async;
 
 @Service
 @Slf4j
@@ -41,35 +43,31 @@ public class BPCourseService {
  	/* CourseInstances */
 
 	public void createCourseInstance(Long id) {
-		sendToBP(EventType.CREATE, id);
+		sendCiToBP(EventType.CREATE, id);
 	}
 
 	public void updateCourseInstance(Long id) {
-		sendToBP(EventType.UPDATE, id);
+		sendCiToBP(EventType.UPDATE, id);
 	}
 
-	private void sendToBP (EventType eventType, Long id){
+	@Async
+	@EventListener
+	public void sendCiToBP (CourseInstanceUpdatedEvent event) {
+		sendCiToBP (event.eventType(), event.ciId());
+	}
+	private void sendCiToBP (EventType eventType, Long id){
 
-    	String timestamp = String.valueOf(Instant.now().getEpochSecond());
-		CourseInstance ci = ciRepo.findById(id).orElseThrow();
+		CourseInstance ci = ciRepo.findForBP(id).orElseThrow();
 
-		CourseInstanceRec cir = CourseInstanceRecBuilder.builder()
-			.eventType(eventType)
-			.year(ci.getEconomyDoc().getYear())
-			.courseId(ci.getCourse().getId())
-			.courseLeader(ci.getCourseLeader())
-			.extraDesignation(ci.getExtraDesignation())
-			.instanceCode(ci.getInstanceCode())
-			.note(ci.getNote())
-			.grantDistribution(ci.getGrantDistribution())
-			.build();
+		CourseInstanceRec cir = CourseInstanceBPMapper.INSTANCE.toCiRec(ci,eventType);
+
+		log.debug("cir = {}",cir);
 
         try {
             signedRestClient.post()
                 .uri(consumerWebhookUrl)
                 .body(cir)
 				.contentType(MediaType.APPLICATION_JSON)
-//				.header("X-Webhook-Timestamp", timestamp)
                 .retrieve()
                 .toBodilessEntity();
             log.info("Webhook sent successfully for event: {}" + cir.eventType());

@@ -33,21 +33,18 @@ public class RequestSigningInterceptor implements ClientHttpRequestInterceptor {
 
         // 1. Gather the components required by your signing specification
         String timestamp = String.valueOf(Instant.now().getEpochSecond());
-//        String payload = new String(body, StandardCharsets.UTF_8);
 
-        // 2. Build the canonical string to sign
-//        String dataToSign = timestamp + "." + payload;
-
-        // 3. Generate the cryptographic signature (e.g., HMAC-SHA256)
+        // 2. Generate the cryptographic signature (e.g., HMAC-SHA256)
         String signature = HmacUtils.computeHmacSha256(timestamp, body, secretKey);
 
-        // 4. Mutate headers before sending
+        // 3. Mutate headers before sending
+
         request.getHeaders().add("X-Webhook-Timestamp", timestamp);
         request.getHeaders().add("X-Webhook-Signature", signature);
 
-log.debug("Intercepting with secret {}, timestamp {} and signature {}", secretKey, timestamp,signature);
+		log.debug("Intercepting with secret {}, timestamp {} and signature {}", secretKey, timestamp,signature);
 
-        // 5. Continue execution with the signed headers and original body
+        // 4. Continue execution with the signed headers and original body
         return execution.execute(request, body);
     }
 

@@ -162,7 +162,11 @@
 		  <artifactId>modelmapper-spring</artifactId>
 		  <version>3.2.6</version>
 		</dependency>
-
+		<dependency>
+			<groupId>org.mapstruct</groupId>
+			<artifactId>mapstruct</artifactId>
+			<version>1.6.3</version>
+		</dependency>
 	</dependencies>
 
 	<profiles>
@@ -259,6 +263,11 @@
         <artifactId>record-builder-processor</artifactId>
         <version>47</version>
       </path>
+                    <path>
+                        <groupId>org.mapstruct</groupId>
+                        <artifactId>mapstruct-processor</artifactId>
+                        <version>1.6.3</version>
+                    </path>
 					</annotationProcessorPaths>
 					<compilerArgs>
 						<arg>-Xlint:unchecked</arg>

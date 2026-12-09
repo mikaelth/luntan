@@ -16,6 +16,7 @@ import org.springframework.security.access.annotation.Secured;
 import org.springframework.ui.Model;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.context.ApplicationEventPublisher;
 
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
@@ -77,8 +78,10 @@ import se.uu.ebc.luntan.vo.ExListVO;
 import se.uu.ebc.luntan.vo.CourseInstancesCSVUploadFB;
 import se.uu.ebc.luntan.vo.LADOKEntryVO;
 import se.uu.ebc.luntan.enums.UpdateStatus;
+import se.uu.ebc.luntan.event.CourseInstanceUpdatedEvent;
 
 import se.uu.ebc.luntan.enums.EduBoard;
+import se.uu.ebc.enums.EventType;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -123,6 +126,9 @@ public class CourseController {
 
 	@Autowired
 	BPCourseService bpCourseService;
+
+	@Autowired
+    ApplicationEventPublisher publisher;
 
 	/* Programmes */
 
@@ -305,15 +311,15 @@ public class CourseController {
 			} else {
 				ciVO = courseService.saveCourseInstance(ciVO);
 			}
-		
+
 
 			log.debug("updateCourseInstance, before serialize, ciVO "+String.valueOf(ciVO));
 
  			String restResponse = new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("cis").transform(new LocalDateTimeTransformer("yyyy-MM-dd"), LocalDateTime.class).deepSerialize(ciVO);
 			restResponse = new StringBuilder(restResponse).insert(1, "success: true,").toString();
 
-			bpCourseService.updateCourseInstance(id);
-
+//			bpCourseService.updateCourseInstance(id);
+			publisher.publishEvent(new CourseInstanceUpdatedEvent(id, EventType.UPDATE));
             return new ResponseEntity<String>(restResponse, headers, HttpStatus.OK);
 
         } catch (Exception e) {
@@ -340,7 +346,8 @@ public class CourseController {
  			String restResponse = new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("cis").transform(new LocalDateTimeTransformer("yyyy-MM-dd"), LocalDateTime.class).deepSerialize(ciVO);
 			restResponse = new StringBuilder(restResponse).insert(1, "success: true,").toString();
 
-			bpCourseService.createCourseInstance(ciVO.getId());
+//			bpCourseService.createCourseInstance(ciVO.getId());
+			publisher.publishEvent(new CourseInstanceUpdatedEvent(ciVO.getId(), EventType.CREATE));
 
             return new ResponseEntity<String>(restResponse, headers, HttpStatus.CREATED);
         } catch (Exception e) {
@@ -357,6 +364,8 @@ public class CourseController {
         headers.add("Content-Type", "application/json");
         try {
 			courseService.deleteCourseInstance(id);
+			publisher.publishEvent(new CourseInstanceUpdatedEvent(id, EventType.DELETE));
+
             return new ResponseEntity<String>("{success: true, id : " +id.toString() + "}", headers, HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<String>("{\"ERROR\":"+e.getMessage()+"\"}", headers, HttpStatus.INTERNAL_SERVER_ERROR);

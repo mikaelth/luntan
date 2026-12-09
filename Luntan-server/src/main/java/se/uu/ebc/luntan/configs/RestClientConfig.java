@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestClient;
 import se.uu.ebc.luntan.util.RequestSigningInterceptor;
+import org.springframework.http.MediaType;
 
 @Configuration
 @Slf4j
