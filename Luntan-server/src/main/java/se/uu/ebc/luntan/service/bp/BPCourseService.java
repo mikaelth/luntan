@@ -42,26 +42,32 @@ public class BPCourseService {
 
  	/* CourseInstances */
 
-	public void createCourseInstance(Long id) {
-		sendCiToBP(EventType.CREATE, id);
-	}
-
-	public void updateCourseInstance(Long id) {
-		sendCiToBP(EventType.UPDATE, id);
-	}
-
 	@Async
 	@EventListener
 	public void sendCiToBP (CourseInstanceUpdatedEvent event) {
-		sendCiToBP (event.eventType(), event.ciId());
+		prepareCir (event.eventType(), event.ciId());	
 	}
-	private void sendCiToBP (EventType eventType, Long id){
 
-		CourseInstance ci = ciRepo.findForBP(id).orElseThrow();
+	private void prepareCir (EventType eventType, Long id){
 
-		CourseInstanceRec cir = CourseInstanceBPMapper.INSTANCE.toCiRec(ci,eventType);
+//		CourseInstanceRec cir;
+		
+		switch (eventType) {
+			case EventType.CREATE, EventType.UPDATE : 
+				CourseInstance ci = ciRepo.findForBP(id).orElseThrow();
+				sendCirToBP (CourseInstanceBPMapper.INSTANCE.toCiRec(ci,eventType));
+				break;
+			case EventType.DELETE : sendCirToBP(
+				CourseInstanceRecBuilder.builder()
+					.eventType(eventType)
+					.courseId(id)
+					.build());	
+				break;
+		}		
+	}
 
-		log.debug("cir = {}",cir);
+	private void sendCirToBP (CourseInstanceRec cir) {
+ 		log.debug("cir = {}",cir);
 
         try {
             signedRestClient.post()
@@ -74,5 +80,6 @@ public class BPCourseService {
         } catch (Exception e) {
             log.debug("Failed to send webhook for event: {}. Error: {}", cir.eventType(),e.getMessage());
         }
+	
 	}
 }
