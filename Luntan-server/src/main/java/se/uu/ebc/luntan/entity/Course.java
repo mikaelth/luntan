@@ -62,6 +62,10 @@ public class Course  extends Auditable {
     @NotNull
     private String seName;
 
+    @Column(name = "EN_NAME", length = 255)
+ //   @NotNull
+    private String enName;
+
     @Column(name = "COURSE_GROUP", length = 255)
 	@Enumerated(EnumType.STRING)
     private CourseGroup courseGroup;

@@ -185,6 +185,7 @@ public class CourseService {
 	}
 
 	private CourseInstance toCourseInstance (CourseInstanceVO cVO) throws Exception {
+
 		CourseInstance ci;
 		if (cVO.isIndividualYearlyCourse()) {
 			if (courseRepo.findById(cVO.getCourseId()).get().getCourseType().equals(CourseType.DEGREE_T)) {
@@ -195,6 +196,7 @@ public class CourseService {
 		} else {
 			ci = new CourseInstance();
 		}
+						
  		return toCourseInstance (ci, cVO);
    	}
 
