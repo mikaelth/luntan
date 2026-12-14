@@ -12,6 +12,7 @@ import se.uu.ebc.rec.CourseInstanceRec;
 import se.uu.ebc.rec.CourseInstanceRecBuilder;
 import se.uu.ebc.rec.CourseRec;
 import se.uu.ebc.rec.CourseRecBuilder;
+
 //import se.uu.ebc.luntan.vo.CourseInstanceVO;
 import se.uu.ebc.enums.Department;
 import se.uu.ebc.enums.EventType;
@@ -54,15 +55,15 @@ public class BPCourseService {
 
 	@Async
 	@EventListener
-public void sendCiToBP (CourseInstanceUpdatedEvent event) {
+	public void eventCiToBP (CourseInstanceUpdatedEvent event) {
 		log.debug("sendCiToBP event = {}, id = {}",event.eventType(), event.ciId());
-		prepareCir (event.eventType(), event.ciId());	
+		prepareCir (event.eventType(), event.ciId());
 	}
 
 	private void prepareCir (EventType eventType, Long id){
-		
+
 		switch (eventType) {
-			case EventType.CREATE, EventType.UPDATE : 
+			case EventType.CREATE, EventType.UPDATE :
 				CourseInstance ci = ciRepo.findForBP(id).orElseThrow();
 				sendCirToBP (CourseInstanceBPMapper.INSTANCE.toCiRec(ci,eventType));
 				break;
@@ -70,9 +71,9 @@ public void sendCiToBP (CourseInstanceUpdatedEvent event) {
 				CourseInstanceRecBuilder.builder()
 					.eventType(eventType)
 					.ciId(id)
-					.build());	
+					.build());
 				break;
-		}		
+		}
 	}
 
 	private void sendCirToBP (CourseInstanceRec cir) {
@@ -89,23 +90,23 @@ public void sendCiToBP (CourseInstanceUpdatedEvent event) {
         } catch (Exception e) {
             log.debug("Failed to send webhook for event: {}. Error: {}", cir.eventType(),e.getMessage());
         }
-	
+
 	}
 
 
 	/* Courses */
-	
+
 	@Async
 	@EventListener
-	public void sendCourseToBP (CourseUpdatedEvent event) {
+	public void eventCourseToBP (CourseUpdatedEvent event) {
 		log.debug("sendCourseToBP event = {}, id = {}",event.eventType(), event.cId());
-		prepareCR (event.eventType(), event.cId());	
+		prepareCR (event.eventType(), event.cId());
 	}
 
 	private void prepareCR (EventType eventType, Long id){
-		
+
 		switch (eventType) {
-			case EventType.CREATE, EventType.UPDATE : 
+			case EventType.CREATE, EventType.UPDATE :
 				Course course = courseRepo.findById(id).orElseThrow();
 				sendCRToBP (CourseBPMapper.INSTANCE.toCourseRec(course,eventType));
 				break;
@@ -113,9 +114,9 @@ public void sendCiToBP (CourseInstanceUpdatedEvent event) {
 				CourseRecBuilder.builder()
 					.eventType(eventType)
 					.id(id)
-					.build());	
+					.build());
 				break;
-		}		
+		}
 	}
 
 	private void sendCRToBP (CourseRec cr) {
@@ -132,7 +133,7 @@ public void sendCiToBP (CourseInstanceUpdatedEvent event) {
         } catch (Exception e) {
             log.debug("Failed to send webhook for event: {}. Error: {}", cr.eventType(),e.getMessage());
         }
-	
+
 	}
 
 }
