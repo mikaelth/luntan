@@ -44,7 +44,7 @@ public class BPCourseService {
 
 	@Async
 	@EventListener
-	public void sendCiToBP (CourseInstanceUpdatedEvent event) {
+	public void eventCiToBP (CourseInstanceUpdatedEvent event) {
 		prepareCir (event.eventType(), event.ciId());	
 	}
 
