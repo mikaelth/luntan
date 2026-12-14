@@ -79,6 +79,7 @@ import se.uu.ebc.luntan.vo.CourseInstancesCSVUploadFB;
 import se.uu.ebc.luntan.vo.LADOKEntryVO;
 import se.uu.ebc.luntan.enums.UpdateStatus;
 import se.uu.ebc.luntan.event.CourseInstanceUpdatedEvent;
+import se.uu.ebc.luntan.event.CourseUpdatedEvent;
 
 import se.uu.ebc.luntan.enums.EduBoard;
 import se.uu.ebc.enums.EventType;
@@ -231,6 +232,8 @@ public class CourseController {
  			String restResponse = new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("courses").deepSerialize(cnew);
 			restResponse = new StringBuilder(restResponse).insert(1, "'success': true,").toString();
 
+			publisher.publishEvent(new CourseUpdatedEvent(id, EventType.UPDATE));
+
             return new ResponseEntity<String>(restResponse, headers, HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<String>("{\"ERROR\":"+e.getMessage()+"\"}", headers, HttpStatus.INTERNAL_SERVER_ERROR);
@@ -252,6 +255,8 @@ public class CourseController {
  			String restResponse = new JSONSerializer().prettyPrint(true).exclude("*.class").rootName("courses").deepSerialize(cVO);
 			restResponse = new StringBuilder(restResponse).insert(1, "success: true,").toString();
 
+			publisher.publishEvent(new CourseUpdatedEvent(cVO.getId(), EventType.CREATE));
+
             return new ResponseEntity<String>(restResponse, headers, HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<String>("{\"ERROR\":"+e.getMessage()+"\"}", headers, HttpStatus.INTERNAL_SERVER_ERROR);
@@ -266,6 +271,7 @@ public class CourseController {
         headers.add("Content-Type", "application/json");
         try {
 			courseService.deleteCourse(id);
+			publisher.publishEvent(new CourseUpdatedEvent(id, EventType.DELETE));
             return new ResponseEntity<String>("{success: true, id : " +id.toString() + "}", headers, HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<String>("{\"ERROR\":"+e.getMessage()+"\"}", headers, HttpStatus.INTERNAL_SERVER_ERROR);

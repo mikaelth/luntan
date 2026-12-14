@@ -50,7 +50,7 @@ public interface CourseInstanceRepo extends JpaRepository<CourseInstance, Long>,
 	@Query("SELECT distinct ci.course.board FROM CourseInstance AS ci WHERE (ci.economyDoc = ?1)")
 	public Set<EduBoard> findExamEDUBoards(EconomyDocument edoc);
 
-	@Query("SELECT ci from CourseInstance AS ci JOIN FETCH ci.grantDistribution AS cig  WHERE ci.id = ?1")
+	@Query("SELECT ci from CourseInstance AS ci LEFT JOIN FETCH ci.grantDistribution AS cig  WHERE ci.id = ?1") // Needs to be LEFT JOIN to also get ci lacking grantDistribution
 	public Optional<CourseInstance> findForBP (Long id);
 
 }
