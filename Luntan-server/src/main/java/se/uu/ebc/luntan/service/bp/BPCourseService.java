@@ -113,7 +113,7 @@ public class BPCourseService {
 			case EventType.DELETE : sendCRToBP(
 				CourseRecBuilder.builder()
 					.eventType(eventType)
-					.id(id)
+					.luntanId(id)
 					.build());
 				break;
 		}

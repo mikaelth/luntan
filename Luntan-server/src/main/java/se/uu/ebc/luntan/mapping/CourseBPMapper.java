@@ -13,13 +13,14 @@ public interface CourseBPMapper {
 	CourseBPMapper INSTANCE = Mappers.getMapper( CourseBPMapper.class );
 
 	@Mappings({
-		@Mapping(target = "id", source = "course.id"),
+		@Mapping(target = "luntanId", source = "course.id"),
 		@Mapping(target = "seName", source = "course.seName"),
-		@Mapping(target = "enName", source = "course.enName"),
+//		@Mapping(target = "enName", source = "course.enName", defaultValue = ""),
 		@Mapping(target = "code",  source = "course.code"),
-		@Mapping(target = "courseGroup", source = "course.courseGroup"),
+//		@Mapping(target = "courseGroup", source = "course.courseGroup"),
+		@Mapping(target = "courseGroup", expression = "java(course.getCourseGroup().toString())"),
 		@Mapping(target = "credits", source = "course.credits"),
-		@Mapping(target = "note", source = "course.note"),
+		@Mapping(target = "note", source = "course.note", defaultValue = ""),
 
 		@Mapping(target = "eventType", source = "eventType")
 
